@@ -20,7 +20,13 @@ const courseImage =
 
   {
     courseImage && (
-      <Image class="course-image" src={courseImage} alt="Beekeeping course" />
+      <Image
+        class="course-image"
+        src={courseImage}
+        alt="Beekeeping course"
+        widths={[640, 960]}
+        sizes="(min-width: 46rem) 40vw, 100vw"
+      />
     )
   }
 
@@ -48,7 +54,16 @@ const courseImage =
   }
 
   .course-image {
+    width: 100vw;
+    max-width: 100%;
+    height: auto;
     border-radius: var(--radius-lg);
+  }
+
+  @media (min-width: 46rem) {
+    .course-image {
+      width: 40vw;
+    }
   }
 
   .lesson-list {
