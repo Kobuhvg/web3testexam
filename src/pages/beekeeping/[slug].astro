@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const lessons = await getCollection("beekeeping");
+
+  return lessons.map((lesson) => ({
+    params: { slug: lesson.data.slug },
+    props: { lesson },
+  }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+---
+
+<Layout title={`${lesson.data.title} | Fieldcraft Courses`}>
+  <article>
+    <h1>{lesson.data.title}</h1>
+    <Content />
+  </article>
+</Layout>
