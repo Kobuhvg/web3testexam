@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
+import "../../styles/markdown.css";
 
 export async function getStaticPaths() {
   const lessons = await getCollection("beekeeping");
@@ -12,12 +14,90 @@ export async function getStaticPaths() {
 }
 
 const { lesson } = Astro.props;
+const { title, description, level, duration, image } = lesson.data;
 const { Content } = await render(lesson);
 ---
 
-<Layout title={`${lesson.data.title} | Fieldcraft Courses`}>
-  <article>
-    <h1>{lesson.data.title}</h1>
-    <Content />
+<Layout title={`${title} | Fieldcraft Courses`}>
+  <article class="lesson">
+    <header class="lesson-header">
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <dl class="lesson-meta">
+        <div>
+          <dt>Level</dt>
+          <dd>{level}</dd>
+        </div>
+        <div>
+          <dt>Duration</dt>
+          <dd>{duration}</dd>
+        </div>
+      </dl>
+    </header>
+
+    {
+      image && (
+        <Image
+          class="lesson-image"
+          src={image}
+          alt={title}
+          widths={[640, 960]}
+          sizes="(min-width: 46rem) 70ch, 100vw"
+        />
+      )
+    }
+
+    <div class="md">
+      <Content />
+    </div>
   </article>
 </Layout>
+
+<style>
+  .lesson {
+    display: grid;
+    gap: var(--space-lg);
+    max-inline-size: 70ch;
+  }
+
+  .lesson-header {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .lead {
+    font-size: var(--step-1);
+  }
+
+  .lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .lesson-meta div {
+    display: flex;
+    gap: var(--space-3xs);
+    padding: var(--space-3xs) var(--space-sm);
+    border-radius: var(--radius-lg);
+    background: var(--color-accent-soft);
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dt::after {
+    content: ":";
+  }
+
+  dd {
+    text-transform: capitalize;
+  }
+
+  .lesson-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+</style>
