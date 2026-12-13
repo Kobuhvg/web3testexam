@@ -1,0 +1,44 @@
+---
+import Layout from "./Layout.astro";
+import "../styles/markdown.css";
+
+const { frontmatter } = Astro.props;
+---
+
+<Layout title={`${frontmatter.title} | Fieldcraft Courses`}>
+  <article class="markdown-page">
+    <header class="markdown-header">
+      {frontmatter.eyebrow && <p class="eyebrow">{frontmatter.eyebrow}</p>}
+      <h1>{frontmatter.title}</h1>
+      {frontmatter.description && <p class="lead">{frontmatter.description}</p>}
+    </header>
+
+    <div class="md">
+      <slot />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .markdown-page {
+    display: grid;
+    gap: var(--space-lg);
+    max-inline-size: 70ch;
+  }
+
+  .markdown-header {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .eyebrow {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-deep);
+  }
+
+  .lead {
+    font-size: var(--step-1);
+  }
+</style>
