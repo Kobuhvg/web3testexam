@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 
 const id = "beekeeping";
 const base = import.meta.env.BASE_URL;
@@ -7,10 +8,21 @@ const base = import.meta.env.BASE_URL;
 const lessons = (await getCollection(id)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+// the course image is the topic marked with courseImage: true (fallback: first image)
+const courseImage =
+  lessons.find((lesson) => lesson.data.courseImage)?.data.image ??
+  lessons.find((lesson) => lesson.data.image)?.data.image;
 ---
 
 <section class="course" id="learning-paths">
   <h2>Beekeeping</h2>
+
+  {
+    courseImage && (
+      <Image class="course-image" src={courseImage} alt="Beekeeping course" />
+    )
+  }
 
   <ol class="lesson-list">
     {
@@ -33,6 +45,10 @@ const lessons = (await getCollection(id)).sort(
     display: grid;
     gap: var(--space-md);
     padding-block: var(--space-xl);
+  }
+
+  .course-image {
+    border-radius: var(--radius-lg);
   }
 
   .lesson-list {
