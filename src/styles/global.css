@@ -35,9 +35,9 @@
   --space-3xs: clamp(0.25rem, 0.2283rem + 0.1087vw, 0.3125rem);
   --space-2xs: clamp(0.5rem, 0.4565rem + 0.2174vw, 0.625rem);
   --space-xs: clamp(0.75rem, 0.6848rem + 0.3261vw, 0.9375rem);
-  --space-s: clamp(1rem, 0.913rem + 0.4348vw, 1.25rem);
-  --space-m: clamp(1.5rem, 1.3696rem + 0.6522vw, 1.875rem);
-  --space-l: clamp(2rem, 1.8261rem + 0.8696vw, 2.5rem);
+  --space-sm: clamp(1rem, 0.913rem + 0.4348vw, 1.25rem);
+  --space-md: clamp(1.5rem, 1.3696rem + 0.6522vw, 1.875rem);
+  --space-lg: clamp(2rem, 1.8261rem + 0.8696vw, 2.5rem);
   --space-xl: clamp(3rem, 2.7391rem + 1.3043vw, 3.75rem);
   --space-2xl: clamp(4rem, 3.6522rem + 1.7391vw, 5rem);
 }
@@ -107,7 +107,7 @@ a:focus-visible {
 }
 
 .site-main {
-  width: min(100% - 2 * var(--space-s), var(--content-max-width));
+  width: min(100% - 2 * var(--space-sm), var(--content-max-width));
   margin-inline: auto;
-  padding-block: var(--space-l);
+  padding-block: var(--space-lg);
 }
