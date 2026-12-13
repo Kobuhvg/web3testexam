@@ -1,0 +1,81 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" aria-labelledby="footer-heading">
+  <div class="footer-grid">
+    <section class="footer-intro" aria-label="About Fieldcraft Courses">
+      <p class="footer-kicker">Keep It Wild, Keep It Practical</p>
+      <h2 id="footer-heading">Fieldcraft Courses</h2>
+      <p>
+        Weekend-ready learning paths for adults who want less screen noise and
+        more hands-on confidence in nature.
+      </p>
+    </section>
+
+    <section class="footer-note" aria-label="Planning note">
+      <h3>Next Outdoor Session</h3>
+      <p>
+        Pick one lesson this week, test it outside for 30 minutes, then come
+        back and continue your track.
+      </p>
+    </section>
+  </div>
+
+  <p class="footer-legal">
+    © {year} Fieldcraft Courses. Learn outside, together.
+  </p>
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: var(--space-2xl);
+    padding-block: var(--space-xl) var(--space-m);
+    background: var(--color-surface-2);
+    border-block-start: 1px solid var(--color-outline);
+  }
+
+  .footer-grid,
+  .footer-legal {
+    width: min(100% - 2 * var(--space-s), var(--content-max-width));
+    margin-inline: auto;
+  }
+
+  /* mobile first: stacked */
+  .footer-grid {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .footer-grid > * > * + * {
+    margin-block-start: var(--space-2xs);
+  }
+
+  .footer-kicker {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-deep);
+  }
+
+  .footer-note {
+    padding: var(--space-m);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-0);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  .footer-legal {
+    margin-block-start: var(--space-l);
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 45rem) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+</style>

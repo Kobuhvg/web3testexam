@@ -1,0 +1,181 @@
+/*
+  Dedicated stylesheet for rendered markdown (rich-text) content.
+  Apply the `.md` class to any wrapper around an Astro <Content /> render.
+*/
+
+.md {
+  display: grid;
+  gap: var(--space-md);
+  color: var(--color-text-2);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+/* Vertical rhythm: no leading gap on the very first element */
+.md > :first-child {
+  margin-block-start: 0;
+}
+
+.md > :last-child {
+  margin-block-end: 0;
+}
+
+/* Headings */
+.md :is(h2, h3, h4) {
+  color: var(--color-text-1);
+  margin-block-start: var(--space-lg);
+}
+
+.md h2 {
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  padding-block-start: var(--space-sm);
+  border-top: 0.0625rem solid var(--color-outline);
+}
+
+.md h3 {
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+}
+
+/* First heading right after the intro paragraph doesn't need a divider */
+.md > :first-child:is(h2, h3) {
+  border-top: none;
+  padding-block-start: 0;
+}
+
+/* Consecutive headings (no content between) shouldn't double up spacing */
+.md :is(h2, h3, h4) + :is(h2, h3, h4) {
+  margin-block-start: var(--space-xs);
+  border-top: none;
+  padding-block-start: 0;
+}
+
+.md p {
+  max-inline-size: 68ch;
+}
+
+.md :is(strong, b) {
+  color: var(--color-text-1);
+  font-weight: 700;
+}
+
+.md a {
+  color: var(--color-accent-deep);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+}
+
+/* Lists */
+.md :is(ul, ol) {
+  display: grid;
+  gap: var(--space-xs);
+  padding-inline-start: 1.25rem;
+  max-inline-size: 68ch;
+}
+
+.md ul {
+  list-style: disc;
+}
+
+.md ol {
+  list-style: decimal;
+}
+
+.md li::marker {
+  color: var(--color-accent-deep);
+  font-weight: 600;
+}
+
+/* Nested lists sit tighter and inherit less vertical space */
+.md :is(ul, ol) :is(ul, ol) {
+  margin-block-start: var(--space-2xs);
+  gap: var(--space-2xs);
+}
+
+.md li > p {
+  margin: 0;
+}
+
+/* Blockquotes, e.g. safety notes */
+.md blockquote {
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border-inline-start: 0.25rem solid var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text-1);
+  font-style: italic;
+}
+
+.md blockquote > :first-child {
+  margin-block-start: 0;
+}
+
+.md blockquote > :last-child {
+  margin-block-end: 0;
+}
+
+/* Inline and block code */
+.md :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text-1);
+  font-size: 0.9em;
+}
+
+.md pre {
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-text-1);
+  color: var(--color-surface-0);
+  overflow-x: auto;
+}
+
+.md pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Tables, kept simple and horizontally scrollable on small screens */
+.md table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.md :is(th, td) {
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 0.0625rem solid var(--color-outline);
+  text-align: start;
+}
+
+.md th {
+  color: var(--color-text-1);
+  font-family: var(--font-display);
+}
+
+/* Images and figures within content */
+.md :is(img, figure) {
+  inline-size: 100%;
+  border-radius: var(--radius-md);
+}
+
+.md figure {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+.md figcaption {
+  color: var(--color-text-2);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.md hr {
+  border: none;
+  border-block-start: 0.0625rem solid var(--color-outline);
+  margin-block: var(--space-lg);
+}

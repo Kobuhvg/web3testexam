@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light;
+
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-body: "Alegreya Sans", "Segoe UI", sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+
+  --content-max-width: 75rem;
+
+  --color-surface-0: oklch(98% 0.01 120);
+  --color-surface-1: oklch(95% 0.018 120);
+  --color-surface-2: oklch(91% 0.026 120);
+  --color-text-1: oklch(23% 0.03 135);
+  --color-text-2: oklch(36% 0.02 135);
+  --color-accent: oklch(56% 0.16 148);
+  --color-accent-deep: oklch(42% 0.13 148);
+  --color-accent-soft: oklch(90% 0.08 148);
+  --color-outline: oklch(78% 0.03 138);
+
+  --shadow-soft: 0 0.4rem 1.5rem oklch(36% 0.03 135 / 0.12);
+
+  /* Fluid type scale (320px → 1240px) */
+  --step--1: clamp(0.8333rem, 0.7751rem + 0.2902vw, 1rem);
+  --step-0: clamp(1rem, 0.913rem + 0.4348vw, 1.25rem);
+  --step-1: clamp(1.2rem, 1.0739rem + 0.6304vw, 1.5625rem);
+  --step-2: clamp(1.44rem, 1.2615rem + 0.8924vw, 1.9531rem);
+  --step-3: clamp(1.7281rem, 1.4801rem + 1.2402vw, 2.4414rem);
+  --step-4: clamp(2.0736rem, 1.7335rem + 1.7011vw, 3.0518rem);
+  --step-5: clamp(2.4883rem, 2.0266rem + 2.3076vw, 3.8147rem);
+
+  /* Fluid space scale */
+  --space-3xs: clamp(0.25rem, 0.2283rem + 0.1087vw, 0.3125rem);
+  --space-2xs: clamp(0.5rem, 0.4565rem + 0.2174vw, 0.625rem);
+  --space-xs: clamp(0.75rem, 0.6848rem + 0.3261vw, 0.9375rem);
+  --space-s: clamp(1rem, 0.913rem + 0.4348vw, 1.25rem);
+  --space-m: clamp(1.5rem, 1.3696rem + 0.6522vw, 1.875rem);
+  --space-l: clamp(2rem, 1.8261rem + 0.8696vw, 2.5rem);
+  --space-xl: clamp(3rem, 2.7391rem + 1.3043vw, 3.75rem);
+  --space-2xl: clamp(4rem, 3.6522rem + 1.7391vw, 5rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-text-1);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  background:
+    radial-gradient(
+      circle at 12% 20%,
+      oklch(92% 0.06 138 / 0.7),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 82% 12%,
+      oklch(91% 0.07 185 / 0.4),
+      transparent 34%
+    ),
+    linear-gradient(
+      170deg,
+      var(--color-surface-0) 0%,
+      var(--color-surface-1) 54%,
+      var(--color-surface-2) 100%
+    );
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-5);
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+p {
+  max-inline-size: 70ch;
+  color: var(--color-text-2);
+}
+
+a {
+  color: var(--color-accent-deep);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+}
+
+a:focus-visible {
+  outline: 0.16rem solid var(--color-accent);
+  outline-offset: 0.16rem;
+  border-radius: 0.2rem;
+}
+
+.site-main {
+  width: min(100% - 2 * var(--space-s), var(--content-max-width));
+  margin-inline: auto;
+  padding-block: var(--space-l);
+}

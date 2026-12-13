@@ -2,6 +2,59 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout>
-  <p>Home</p>
+<Layout title="Fieldcraft Courses | Nature-Oriented Learning">
+  <section class="hero">
+    <p class="eyebrow">Practical outdoor courses</p>
+    <h1>Choose a skill to carry outside.</h1>
+    <p class="lead">
+      Discover calm, practical learning paths for adults who want less screen
+      noise and more confidence with bees, trails, and natural systems.
+    </p>
+    <div class="hero-actions">
+      <a class="action action-primary" href="#learning-paths">Explore lessons</a>
+      <a class="action action-secondary" href="#community">Meet the learners</a>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-s);
+    padding-block: var(--space-xl);
+  }
+
+  .eyebrow {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-deep);
+  }
+
+  .lead {
+    font-size: var(--step-1);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-xs);
+  }
+
+  .action {
+    padding: var(--space-2xs) var(--space-m);
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .action-primary {
+    background: var(--color-accent-deep);
+    color: var(--color-surface-0);
+  }
+
+  .action-secondary {
+    border: 2px solid var(--color-accent-deep);
+  }
+</style>
