@@ -1,4 +1,5 @@
 ---
+layout: ../layouts/MarkdownLayout.astro
 title: About Fieldcraft Courses
 eyebrow: About
 description: A calmer way to build useful skills and spend more time outdoors.
