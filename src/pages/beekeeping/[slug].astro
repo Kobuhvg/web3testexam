@@ -21,6 +21,9 @@ const { Content } = await render(lesson);
 <Layout title={`${title} | Fieldcraft Courses`}>
   <article class="lesson">
     <header class="lesson-header">
+      <a class="back-link" href={`${import.meta.env.BASE_URL}/#learning-paths`}>
+        ← All beekeeping lessons
+      </a>
       <h1>{title}</h1>
       <p class="lead">{description}</p>
       <dl class="lesson-meta">
@@ -63,6 +66,10 @@ const { Content } = await render(lesson);
   .lesson-header {
     display: grid;
     gap: var(--space-xs);
+  }
+
+  .back-link {
+    font-size: var(--step--1);
   }
 
   .lead {
