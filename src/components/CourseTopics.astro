@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+
+const id = "beekeeping";
+const base = import.meta.env.BASE_URL;
+
+const lessons = (await getCollection(id)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="course" id="learning-paths">
+  <h2>Beekeeping</h2>
+
+  <ol class="lesson-list">
+    {
+      lessons.map((lesson, index) => (
+        <li>
+          <a class="lesson-link" href={`${base}/${id}/${lesson.data.slug}`}>
+            <span class="lesson-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="lesson-title">{lesson.data.title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .course {
+    display: grid;
+    gap: var(--space-md);
+    padding-block: var(--space-xl);
+  }
+
+  .lesson-list {
+    display: grid;
+    gap: var(--space-2xs);
+    list-style: none;
+  }
+
+  .lesson-link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-0);
+    color: var(--color-text-1);
+    text-decoration: none;
+  }
+
+  .lesson-link:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .lesson-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-accent-deep);
+  }
+
+  .lesson-title {
+    font-size: var(--step-1);
+  }
+</style>
